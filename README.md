@@ -12,23 +12,23 @@
 
 | 欢迎页 | Word 快速预览 |
 | --- | --- |
-| ![欢迎页](docs/screenshots/welcome.png) | ![Word 快速预览](docs/screenshots/docx-quick.png) |
+| ![欢迎页](easydoc/docs/screenshots/welcome.png) | ![Word 快速预览](easydoc/docs/screenshots/docx-quick.png) |
 
 | Markdown 阅读 | 图片查看器 |
 | --- | --- |
-| ![Markdown 阅读](docs/screenshots/markdown.png) | ![图片查看器](docs/screenshots/image-viewer.png) |
+| ![Markdown 阅读](easydoc/docs/screenshots/markdown.png) | ![图片查看器](easydoc/docs/screenshots/image-viewer.png) |
 
 ## 快速开始（Windows）
 
 需要自行构建时，安装 [Node.js 22.12 或更新版本](https://nodejs.org/)，然后克隆仓库并运行一条命令：
 
 ```powershell
-git clone https://github.com/<OWNER>/<REPOSITORY>.git easydoc
-cd easydoc
+git clone https://github.com/<OWNER>/<REPOSITORY>.git EasyDocProject
+cd EasyDocProject\easydoc
 npm run setup:windows
 ```
 
-将 `<OWNER>/<REPOSITORY>` 替换为该 GitHub 项目的实际仓库路径。
+将 `<OWNER>/<REPOSITORY>` 替换为该 GitHub 项目的实际仓库路径。此仓库的应用代码位于仓库根目录下的 `easydoc/` 子目录，因此需要进入该目录后再运行 npm 命令。
 
 `npm run setup:windows` 会依次安装锁文件指定的 npm 依赖、下载并校验官方 LibreOffice MSI、解包本地转换引擎，并构建 EasyDoc。首次准备需要网络和数 GB 可用磁盘空间；依赖及引擎只在本机生成，不会提交到 Git。
 
@@ -94,7 +94,7 @@ EasyDoc 本身不内置 LibreOffice，需要任选一种方式提供 `soffice`�
    npm run fetch:libreoffice
    ```
 
-   脚本从官方镜像下载 LibreOffice **26.8.4** Windows x64 MSI（约 359 MB），校验 SHA-256 后用 `msiexec /a` 解包到 `resources/engines/win32/libreoffice/`，不会在系统里安装。重启 EasyDoc 后会识别为“应用内置引擎”。详细选项（`--dry-run`、`--force`、`--keep-msi`、`--msi <本地官方MSI>`）与手动准备方式见 [`resources/engines/README.md`](resources/engines/README.md)。
+   脚本从官方镜像下载 LibreOffice **26.8.4** Windows x64 MSI（约 359 MB），校验 SHA-256 后用 `msiexec /a` 解包到 `resources/engines/win32/libreoffice/`，不会在系统里安装。重启 EasyDoc 后会识别为“应用内置引擎”。详细选项（`--dry-run`、`--force`、`--keep-msi`、`--msi <本地官方MSI>`）与手动准备方式见 [`resources/engines/README.md`](easydoc/resources/engines/README.md)。
 
 2. **使用 winget 安装系统版 LibreOffice**
 
@@ -250,14 +250,14 @@ npm test
 
 ### 打包（electron-builder）
 
-配置位于 [`electron-builder.yml`](electron-builder.yml)：
+配置位于 [`electron-builder.yml`](easydoc/electron-builder.yml)：
 
 - `appId: com.easydoc.app`，`productName: EasyDoc`，版本取 `package.json`。
 - 只把 `out/**/*` 与 `package.json` 放入 `app.asar`（主进程、preload 已由 esbuild 打包，渲染层由 Vite 打包，不携带 `node_modules`）。资源通过 `easydoc://bundle/` 从 asar 内读取。
 - `resources/engines/` 中存在的转换引擎会作为 `extraResources` 复制到安装目录的 `resources/engines/`；想让安装包自带引擎，请先运行 `npm run fetch:libreoffice`。
 - Windows：`nsis` 安装包（x64，可选安装目录、桌面与开始菜单快捷方式、文件关联），输出 `release/EasyDoc-Setup-<version>-x64.exe`；未配置代码签名证书，下载 / 首次运行可能出现 SmartScreen 提示。
 - 已声明 `.docx`、`.doc`、`.rtf`、`.odt`、`.pdf`、`.txt`、`.md`、`.markdown` 与全部受支持图片扩展名的文件关联。
-- macOS（dmg / zip，`public.app-category.productivity`）与 Linux（AppImage / deb，`Office` 分类）目标已写入配置，但需在对应系统上构建（macOS 还需要开发者证书 / 公证才能分发），本项目未验证。`resources/engines/darwin` 与 `resources/engines/linux` 的内置引擎需要按 [`resources/engines/README.md`](resources/engines/README.md) 手动准备。
+- macOS（dmg / zip，`public.app-category.productivity`）与 Linux（AppImage / deb，`Office` 分类）目标已写入配置，但需在对应系统上构建（macOS 还需要开发者证书 / 公证才能分发），本项目未验证。`resources/engines/darwin` 与 `resources/engines/linux` 的内置引擎需要按 [`resources/engines/README.md`](easydoc/resources/engines/README.md) 手动准备。
 
 ```powershell
 npm run setup:windows       # 首次准备：npm ci + 下载 / 解包 LibreOffice + 构建
@@ -285,7 +285,7 @@ EasyDoc 的 Git 仓库**只跟踪源码、配置、`package-lock.json`、文档�
 | `out/` | 193 | 约 5 MB | Vite 渲染层与 esbuild 主进程 / preload 构建输出 | `npm run build` |
 | `fixtures/` | — | — | `npm run fixtures` 生成的演示文档，仅用于手动体验 | `npm run fixtures` |
 
-整个目录当前约 52,000 个文件、4.33 GB；按当前文件清单计算，Git 仅跟踪 68 个文件、约 1.45 MB（含 4 张用于 GitHub 项目介绍的截图）。忽略规则见根目录 [`.gitignore`](.gitignore)；由于 `resources/engines/README.md` 需要入库，`resources/engines/` 采用“忽略全部 + 单独放行 README”的写法。不建议把引擎或安装包放进 Git LFS，交由脚本按需下载更省空间。
+整个目录当前约 52,000 个文件、4.33 GB；按当前文件清单计算，Git 仅跟踪 68 个文件、约 1.45 MB（含 4 张用于 GitHub 项目介绍的截图）。忽略规则见 [`easydoc/.gitignore`](easydoc/.gitignore)；由于 `resources/engines/README.md` 需要入库，`resources/engines/` 采用“忽略全部 + 单独放行 README”的写法。不建议把引擎或安装包放进 Git LFS，交由脚本按需下载更省空间。
 
 在仓库根目录执行以下 PowerShell 可随时复核将进入版本库的文件数与体积：
 
@@ -298,8 +298,8 @@ $files = git ls-files --cached --others --exclude-standard
 ### 其他人从零准备并打包
 
 ```powershell
-git clone <仓库地址> easydoc
-cd easydoc
+git clone <仓库地址> EasyDocProject
+cd EasyDocProject\easydoc
 
 # 1. 按 package-lock.json 安装依赖（约 640 MB，其中 Electron 二进制在安装时下载）
 npm ci
@@ -408,4 +408,4 @@ easydoc/
 
 ## License
 
-[MIT](LICENSE) © 2026 EasyDoc
+[MIT](easydoc/LICENSE) © 2026 EasyDoc
