@@ -1,0 +1,37 @@
+# ===== 依赖与构建产物（可由 npm 重新生成，不入库） =====
+
+# npm 依赖（含 Electron 二进制、pdfjs-dist、esbuild 等）
+/node_modules/
+
+# Vite / esbuild 构建输出
+/out/
+/dist/
+*.tsbuildinfo
+
+# electron-builder 产物（NSIS 安装包与 win-unpacked 目录版）
+/release/
+
+# 由 scripts/build.mjs / scripts/dev.mjs 的 syncPdfAssets() 从
+# node_modules/pdfjs-dist 同步而来；执行 npm run build 或 npm run dev 会自动重建
+/src/renderer/public/pdfjs/
+
+# ===== 转换引擎（按需下载，不入库） =====
+# 除说明文档外，忽略 LibreOffice 各平台引擎、MSI 缓存和临时解包目录；
+# Windows 用 `npm run fetch:libreoffice` 重新下载并解包。
+/resources/engines/*
+!/resources/engines/README.md
+*.msi
+
+# ===== 测试、演示与日志产物 =====
+/test-output/
+/fixtures/
+*.log
+
+# ===== 本地环境 / 编辑器 / 操作系统 =====
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

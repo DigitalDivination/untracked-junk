@@ -1,0 +1,144 @@
+# electron-builder configuration for EasyDoc
+# Docs: https://www.electron.build/configuration/configuration
+appId: com.easydoc.app
+productName: EasyDoc
+copyright: Copyright © 2026 EasyDoc
+
+directories:
+  output: release
+  buildResources: build
+
+# Main + preload are bundled by esbuild and the renderer by Vite, so no
+# production node_modules are needed inside the app archive.
+files:
+  - out/**/*
+  - package.json
+  - "!node_modules/**/*"
+  - "!**/*.map"
+
+asar: true
+
+# Bundled LibreOffice engine (populated by `npm run fetch:libreoffice`; ignored
+# by git). Copied to <resources>/engines so engine.ts finds it in packaged apps.
+extraResources:
+  - from: resources/engines
+    to: engines
+    filter:
+      - "**/*"
+      - "!.cache"
+      - "!.cache/**"
+      - "!**/.cache"
+      - "!**/.cache/**"
+      - "!**/.extract-*"
+      - "!**/.extract-*/**"
+      - "!README.md"
+      - "!**/*.msi"
+
+fileAssociations:
+  - ext: docx
+    name: EasyDoc Word Document
+    description: Word 文档
+    role: Editor
+  - ext: doc
+    name: EasyDoc Legacy Word Document
+    description: Word 文档（旧格式）
+    role: Editor
+  - ext: rtf
+    name: EasyDoc Rich Text Document
+    description: RTF 文档
+    role: Editor
+  - ext: odt
+    name: EasyDoc OpenDocument Text
+    description: OpenDocument 文本文档
+    role: Editor
+  - ext: pdf
+    name: EasyDoc PDF Document
+    description: PDF 文档
+    role: Viewer
+  - ext: txt
+    name: EasyDoc Text Document
+    description: 纯文本文档
+    role: Editor
+  - ext: md
+    name: EasyDoc Markdown Document
+    description: Markdown 文档
+    role: Editor
+  - ext: markdown
+    name: EasyDoc Markdown Document
+    description: Markdown 文档
+    role: Editor
+  - ext: png
+    name: EasyDoc PNG Image
+    description: PNG 图片
+    role: Viewer
+  - ext: jpg
+    name: EasyDoc JPEG Image
+    description: JPEG 图片
+    role: Viewer
+  - ext: jpeg
+    name: EasyDoc JPEG Image
+    description: JPEG 图片
+    role: Viewer
+  - ext: webp
+    name: EasyDoc WebP Image
+    description: WebP 图片
+    role: Viewer
+  - ext: gif
+    name: EasyDoc GIF Image
+    description: GIF 图片
+    role: Viewer
+  - ext: bmp
+    name: EasyDoc BMP Image
+    description: BMP 图片
+    role: Viewer
+  - ext: svg
+    name: EasyDoc SVG Image
+    description: SVG 图片
+    role: Viewer
+  - ext: ico
+    name: EasyDoc Icon
+    description: 图标文件
+    role: Viewer
+  - ext: avif
+    name: EasyDoc AVIF Image
+    description: AVIF 图片
+    role: Viewer
+
+win:
+  icon: build/icon.ico
+  artifactName: EasyDoc-Setup-${version}-${arch}.${ext}
+  target:
+    - target: nsis
+      arch:
+        - x64
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: EasyDoc
+  uninstallDisplayName: EasyDoc
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+  artifactName: EasyDoc-Setup-${version}-${arch}.${ext}
+
+mac:
+  icon: build/icon.png
+  category: public.app-category.productivity
+  target:
+    - dmg
+    - zip
+
+linux:
+  icon: build/icon.png
+  category: Office
+  synopsis: 本地优先的文档与图片阅览器
+  description: 本地优先的桌面文档阅览器：快速查看 Word、PDF、纯文本与图片，并将文档导出为 PDF 或逐页图片。
+  target:
+    - AppImage
+    - deb

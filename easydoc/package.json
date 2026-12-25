@@ -1,0 +1,48 @@
+{
+  "name": "easydoc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "EasyDoc — a local-first desktop viewer for Word, PDF, text and images.",
+  "author": "EasyDoc",
+  "license": "MIT",
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "electron .",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "npm run build && node scripts/smoke-test.mjs",
+    "dist": "npm run build && electron-builder",
+    "dist:dir": "npm run build && electron-builder --dir",
+    "setup:windows": "npm ci && npm run fetch:libreoffice && npm run build",
+    "release:windows": "npm ci && npm run fetch:libreoffice && npm run dist",
+    "icon": "node scripts/make-icon.mjs",
+    "fixtures": "node scripts/make-fixtures.mjs",
+    "fetch:libreoffice": "node scripts/fetch-libreoffice.mjs"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "docx-preview": "^0.4.1",
+    "jszip": "^3.10.1",
+    "lucide-react": "^0.468.0",
+    "markdown-it": "^15.2.1",
+    "pdfjs-dist": "5.4.624",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6"
+  }
+}
